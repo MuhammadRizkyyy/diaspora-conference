@@ -9,19 +9,22 @@ import { Button } from "@/components/ui/button";
 
 const TABS = [
   {
-    id: "full-corporate",
-    label: "Full Corporate",
+    id: "individual",
+    label: "Individual",
     plans: [
       {
-        name: "Full Corporate Package",
-        note: "10 pax · Available for 3 packages only",
-        price: 100000000,
-        perPerson: false,
-        features: [
-          "Seats for 10 (ten) pax for both the Summit and the Gala Dinner. Seating will be arranged by the committee, with a limit of 2 representatives per company at each VIP table",
-          "Company profile in the photobooth",
-          "Networking lunch, coffee break, and dinner",
-        ],
+        name: "Summit Only / Gala Dinner Only",
+        note: "Summit or Gala Dinner",
+        price: 2000000,
+        perPerson: true,
+        features: ["One seat at the Summit or one seat at the Gala Dinner", "Networking lunch or dinner"],
+      },
+      {
+        name: "Full Access",
+        note: "Summit and Gala Dinner",
+        price: 3500000,
+        perPerson: true,
+        features: ["One seat at the Summit and the Gala Dinner", "Networking lunch, coffee break, and dinner"],
       },
     ],
   },
@@ -43,22 +46,19 @@ const TABS = [
     ],
   },
   {
-    id: "individual",
-    label: "Individual",
+    id: "full-corporate",
+    label: "Full Corporate",
     plans: [
       {
-        name: "Full Access",
-        note: "Summit and Gala Dinner",
-        price: 3500000,
-        perPerson: true,
-        features: ["One seat at the Summit and the Gala Dinner", "Networking lunch, coffee break, and dinner"],
-      },
-      {
-        name: "Summit Only / Gala Dinner Only",
-        note: "Summit or Gala Dinner",
-        price: 2000000,
-        perPerson: true,
-        features: ["One seat at the Summit or one seat at the Gala Dinner", "Networking lunch or dinner"],
+        name: "Full Corporate Package",
+        note: "10 pax · Available for 3 packages only",
+        price: 100000000,
+        perPerson: false,
+        features: [
+          "Seats for 10 (ten) pax for both the Summit and the Gala Dinner. Seating will be arranged by the committee, with a limit of 2 representatives per company at each VIP table",
+          "Company profile in the photobooth",
+          "Networking lunch, coffee break, and dinner",
+        ],
       },
     ],
   },
