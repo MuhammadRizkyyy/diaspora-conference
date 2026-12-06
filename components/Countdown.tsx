@@ -1,11 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-
-const EVENT_DATE = new Date("2026-10-12T08:00:00+07:00").getTime();
+import { EVENT_START_TIME } from "@/lib/event";
 
 function getRemaining() {
-  const diff = Math.max(0, EVENT_DATE - Date.now());
+  const diff = Math.max(0, EVENT_START_TIME - Date.now());
   return {
     days: Math.floor(diff / (1000 * 60 * 60 * 24)),
     hours: Math.floor((diff / (1000 * 60 * 60)) % 24),

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { EVENT_DATE_WITH_WEEKDAY } from "@/lib/event";
 import { cn } from "@/lib/utils";
 
 const PHASES = [
@@ -102,7 +103,7 @@ export default function Agenda() {
       <div className="relative max-w-5xl mx-auto px-6">
         <div className="text-center mb-14">
           <span className="text-sm font-bold tracking-widest text-brand-gold-dark uppercase">
-            Monday, October 12, 2026
+            {EVENT_DATE_WITH_WEEKDAY}
           </span>
           <h2 className="text-4xl md:text-5xl font-extrabold text-gray-900 mt-2">Events Schedule</h2>
           <p className="mt-4 text-sm text-gray-500">

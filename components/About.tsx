@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { EVENT_NAME } from "@/lib/event";
 import { MEGATIX_URL } from "@/lib/utils";
 
 export default function About() {
@@ -69,7 +70,7 @@ export default function About() {
           <span className="text-sm font-bold tracking-widest text-brand-gold-dark uppercase">The Story</span>
           <h2 className="text-4xl md:text-5xl font-extrabold text-gray-900 mt-2 mb-6">About Event</h2>
           <p className="text-gray-500 text-base leading-relaxed mb-8">
-            The 1st Indonesian Diaspora Business Summit 2026 brings together Indonesian diaspora from 20+ countries
+            {EVENT_NAME} brings together Indonesian diaspora from 20+ countries
             with business owners, investors, and the Indonesian government. Organized by IDN-Preneur Global Network
             in partnership with IDN Global, opened by the Vice President of the Republic of Indonesia together with cabinet ministers.
           </p>

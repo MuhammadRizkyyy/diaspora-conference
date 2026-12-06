@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { EVENT_DATE_WITH_WEEKDAY } from "@/lib/event";
 import { basePath } from "@/lib/utils";
 
 export default function Footer() {
@@ -15,7 +16,7 @@ export default function Footer() {
         <div className="relative z-10 bg-white/95 backdrop-blur-sm p-8 rounded-xl shadow-xl max-w-md w-full mx-4 text-left border border-gray-100">
           <h3 className="text-lg font-bold text-gray-900 mb-3">Event Venue</h3>
           <p className="text-sm text-gray-500 leading-relaxed mb-5">
-            The Ritz-Carlton Jakarta, Pacific Place — SCBD, South Jakarta. Monday, October 12, 2026.
+            The Ritz-Carlton Jakarta, Pacific Place — SCBD, South Jakarta. {EVENT_DATE_WITH_WEEKDAY}.
           </p>
           <ul className="text-sm text-gray-600 space-y-3">
             <li className="flex items-center gap-2">
