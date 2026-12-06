@@ -28,6 +28,12 @@ export default function Footer() {
               </a>
             </li>
             <li className="flex items-center gap-2">
+              <i className="fa-brands fa-whatsapp text-brand-gold-dark" aria-hidden="true"></i>
+              <a className="hover:text-brand-gold-dark transition" href="https://wa.me/6282122884430" target="_blank" rel="noopener noreferrer">
+                +62821 2288 4430 (Sponsorship WhatsApp)
+              </a>
+            </li>
+            <li className="flex items-center gap-2">
               <i className="fa-solid fa-envelope text-brand-gold-dark"></i>
               <a className="hover:text-brand-gold-dark transition" href="mailto:sekretariat@diasporaindonesia.org">
                 sekretariat@diasporaindonesia.org
