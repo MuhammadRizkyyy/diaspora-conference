@@ -6,6 +6,7 @@ import About from "@/components/About";
 import Program from "@/components/Program";
 import Agenda from "@/components/Agenda";
 import { GrowthPlans } from "@/components/GrowthPlans";
+import Organizations from "@/components/Organizations";
 import Footer from "@/components/Footer";
 
 export default function Home() {
@@ -19,6 +20,7 @@ export default function Home() {
         <Program />
         <Agenda />
         <GrowthPlans />
+        <Organizations />
       </main>
       <Footer />
       <ScrollReveal />

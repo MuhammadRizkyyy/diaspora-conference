@@ -1,8 +1,8 @@
 import Image from "next/image";
 import { EVENT_DATE_WITH_WEEKDAY } from "@/lib/event";
 import { Globe, Mail, MapPin, MessageCircle } from "lucide-react";
-import logo from "@/assets/logo.webp";
-import partnerLogo from "@/assets/logo2.webp";
+import logo from "@/assets/logos/idn-global.webp";
+import partnerLogo from "@/assets/logos/idn-preneur-global-network.webp";
 import VenueMap from "./VenueMap";
 
 export default function Footer() {

@@ -12,7 +12,7 @@ export default function About() {
             <li data-reveal><strong>Find</strong> potential partners through business matching and sector workshops.</li>
           </ul>
           <p className="mt-5 text-sm leading-relaxed text-brand-charcoal/75">
-            Organized by <strong>IDN-Preneur Global Network</strong> in partnership with <strong>IDN Global</strong>.
+            Organized by <strong>IDN-Preneur Global Network</strong> and <strong>IDN Global</strong>.
           </p>
         </div>
       </div>

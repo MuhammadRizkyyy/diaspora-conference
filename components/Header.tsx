@@ -4,8 +4,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import logo from "@/assets/logo.webp";
-import partnerLogo from "@/assets/logo2.webp";
+import logo from "@/assets/logos/idn-global.webp";
+import partnerLogo from "@/assets/logos/idn-preneur-global-network.webp";
 
 const NAV = [
   { href: "#home", label: "Home" },
