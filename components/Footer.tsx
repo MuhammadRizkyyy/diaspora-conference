@@ -4,17 +4,17 @@ import { basePath } from "@/lib/utils";
 
 export default function Footer() {
   return (
-    <footer className="relative bg-gray-100" id="contact">
-      <div className="relative h-[480px] w-full bg-gray-200 overflow-hidden flex items-center justify-center">
+    <footer className="relative bg-brand-cream" id="contact">
+      <div className="mx-auto grid max-w-7xl items-center gap-8 px-5 py-16 sm:px-8 lg:grid-cols-2">
         <iframe
-          className="absolute inset-0 w-full h-full border-0"
+          className="order-2 h-72 w-full rounded-lg border-0 lg:h-96"
           src="https://www.google.com/maps?q=The+Ritz-Carlton+Jakarta+Pacific+Place+SCBD+Jakarta+Selatan&output=embed"
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
           title="Event Venue Location"
         ></iframe>
-        <div className="relative z-10 bg-white/95 backdrop-blur-sm p-8 rounded-xl shadow-xl max-w-md w-full mx-4 text-left border border-gray-100">
-          <h3 className="text-lg font-bold text-gray-900 mb-3">Event Venue</h3>
+        <div className="min-w-0 text-left">
+          <h2 className="text-4xl font-semibold tracking-tight text-brand-charcoal mb-4">Venue &amp; contact</h2>
           <p className="text-sm text-gray-500 leading-relaxed mb-5">
             The Ritz-Carlton Jakarta, Pacific Place — SCBD, South Jakarta. {EVENT_DATE_WITH_WEEKDAY}.
           </p>
@@ -52,7 +52,7 @@ export default function Footer() {
           <nav className="flex flex-wrap justify-center gap-x-8 gap-y-3 text-xs font-bold uppercase tracking-wide text-white/70">
             <a className="hover:text-brand-gold transition" href="#home">Home</a>
             <a className="hover:text-brand-gold transition" href="#about">About</a>
-            <a className="hover:text-brand-gold transition" href="#speakers">Speakers</a>
+            <a className="hover:text-brand-gold transition" href="#program">Program</a>
             <a className="hover:text-brand-gold transition" href="#agenda">Agenda</a>
             <a className="hover:text-brand-gold transition" href="#packages">Pricing</a>
             <a className="hover:text-brand-gold transition" href="#contact">Contact</a>

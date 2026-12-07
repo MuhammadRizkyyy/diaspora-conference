@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
-import PageLoader from "@/components/PageLoader";
-import WelcomeModal from "@/components/WelcomeModal";
 import { EVENT_DATE_LABEL, EVENT_NAME, EVENT_YEAR } from "@/lib/event";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
@@ -22,8 +20,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body className="font-sans text-gray-700 bg-white antialiased">
-        <PageLoader />
-        <WelcomeModal />
         {children}
       </body>
     </html>

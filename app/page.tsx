@@ -1,22 +1,24 @@
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
+import Countdown from "@/components/Countdown";
 import About from "@/components/About";
-import WhatWeOffer from "@/components/WhatWeOffer";
+import Program from "@/components/Program";
 import Agenda from "@/components/Agenda";
 import { GrowthPlans } from "@/components/GrowthPlans";
-import Speakers from "@/components/Speakers";
 import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
     <>
       <Header />
-      <Hero />
-      <About />
-      <WhatWeOffer />
-      <Agenda />
-      <GrowthPlans />
-      <Speakers />
+      <main>
+        <Hero />
+        <Countdown />
+        <About />
+        <Program />
+        <Agenda />
+        <GrowthPlans />
+      </main>
       <Footer />
     </>
   );

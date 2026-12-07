@@ -9,8 +9,8 @@ import { basePath } from "@/lib/utils";
 const NAV = [
   { href: "#home", label: "Home" },
   { href: "#about", label: "About" },
+  { href: "#program", label: "Program" },
   { href: "#agenda", label: "Agenda" },
-  { href: "#speakers", label: "Speakers" },
   { href: "#contact", label: "Contact" },
 ];
 
@@ -89,8 +89,9 @@ export default function Header() {
           <Link
             className="inline-flex items-center px-4 sm:px-6 py-2 sm:py-2.5 rounded-full bg-brand-gold hover:bg-brand-gold-light text-brand-charcoal text-xs sm:text-sm font-semibold shadow-lg transition duration-200 whitespace-nowrap"
             href="#packages"
+            onClick={() => setMenuOpen(false)}
           >
-            Join Now <i className="fa-solid fa-arrow-right ml-1.5 sm:ml-2 text-xs"></i>
+            Tickets <i className="fa-solid fa-arrow-right ml-1.5 sm:ml-2 text-xs"></i>
           </Link>
           <button
             type="button"

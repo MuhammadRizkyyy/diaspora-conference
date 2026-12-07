@@ -32,16 +32,18 @@ export default function Countdown() {
   ];
 
   return (
-    <div className="grid grid-cols-4 gap-2 sm:gap-4 md:gap-6 mb-8 w-full max-w-xl">
-      {units.map((unit) => (
-        <div
-          key={unit.label}
-          className="bg-white/10 backdrop-blur-md rounded-xl py-3 sm:py-4 px-1.5 sm:px-3 border border-brand-gold/40 shadow-sm"
-        >
-          <span className="block text-2xl sm:text-3xl md:text-4xl font-black text-brand-gold">{unit.value}</span>
-          <span className="text-xs sm:text-sm md:text-base font-semibold text-white/80">{unit.label}</span>
+    <div className="border-b border-brand-gold/30 bg-brand-ink text-white">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-5 py-5 sm:px-8">
+        <p className="text-sm font-semibold">Countdown to the summit</p>
+        <div className="grid w-full grid-cols-4 sm:w-auto sm:gap-8">
+          {units.map((unit) => (
+            <div key={unit.label} className="border-l border-white/20 pl-3">
+              <span className="block text-2xl font-medium tabular-nums text-brand-gold-light">{unit.value}</span>
+              <span className="text-xs text-white/80">{unit.label}</span>
+            </div>
+          ))}
         </div>
-      ))}
+      </div>
     </div>
   );
 }
