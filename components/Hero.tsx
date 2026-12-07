@@ -1,14 +1,20 @@
-import Image from "next/image";
+import mobileSkyline from "@/assets/jakarta-720.webp";
+import tabletSkyline from "@/assets/jakarta-1280.webp";
+import desktopSkyline from "@/assets/jakarta-1920.webp";
 import { ArrowRight, CalendarDays, MapPin } from "lucide-react";
 import { EVENT_DATE_LABEL, EVENT_YEAR } from "@/lib/event";
-import { basePath } from "@/lib/utils";
 
 export default function Hero() {
   return (
     <section id="home" className="relative isolate overflow-hidden bg-brand-charcoal text-white">
-      <Image src={`${basePath}/jakarta-scbd.webp`} alt="" fill preload sizes="100vw" className="-z-20 object-cover object-center" />
+      <picture>
+        <source media="(max-width: 640px)" srcSet={mobileSkyline.src} />
+        <source media="(max-width: 1280px)" srcSet={tabletSkyline.src} />
+        <img src={desktopSkyline.src} alt="" width={1920} height={1440} fetchPriority="high"
+          className="absolute inset-0 -z-20 h-full w-full object-cover object-center" />
+      </picture>
       <div className="hero-shade absolute inset-0 -z-10" />
-      <div className="mx-auto max-w-7xl px-5 pb-12 pt-28 sm:px-8 md:pb-20 md:pt-36">
+      <div className="hero-intro mx-auto max-w-7xl px-5 pb-12 pt-28 sm:px-8 md:pb-20 md:pt-36">
         <p className="mb-5 flex items-center gap-3 text-xs font-semibold uppercase tracking-[.17em] text-brand-gold-light">
           <span aria-hidden="true" className="h-px w-10 bg-brand-gold" /> First edition · Jakarta {EVENT_YEAR}
         </p>

@@ -78,7 +78,7 @@ export default function Agenda() {
             <div><h3 className="text-2xl font-semibold">{phase.title}</h3><p className="mt-1 text-sm">{phase.time}</p></div>
             <ol className="divide-y divide-brand-khaki/30">
               {phase.sessions.map((session) => (
-                <li key={session.title} className="grid gap-1 py-4 first:pt-0 sm:grid-cols-[8rem_1fr]">
+                <li data-reveal key={session.title} className="grid gap-1 py-4 first:pt-0 sm:grid-cols-[8rem_1fr]">
                   <span className="text-sm font-semibold tabular-nums text-brand-gold-dark">{session.time}</span>
                   <div><h4 className="font-bold">{session.title}</h4><p className="mt-1 text-sm leading-relaxed">{session.desc}</p></div>
                 </li>

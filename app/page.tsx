@@ -1,4 +1,5 @@
 import Header from "@/components/Header";
+import ScrollReveal from "@/components/ScrollReveal";
 import Hero from "@/components/Hero";
 import Countdown from "@/components/Countdown";
 import About from "@/components/About";
@@ -20,6 +21,7 @@ export default function Home() {
         <GrowthPlans />
       </main>
       <Footer />
+      <ScrollReveal />
     </>
   );
 }

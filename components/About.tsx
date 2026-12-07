@@ -6,12 +6,12 @@ export default function About() {
           About the summit
         </h2>
         <div className="max-w-2xl">
-          <p className="text-lg leading-relaxed sm:text-xl">
-            Indonesian diaspora entrepreneurs, business owners and investors meet in Jakarta to discuss
-            trade between Indonesia and overseas markets. Delegates can meet potential partners through
-            business matching and work together in sector workshops.
-          </p>
-          <p className="mt-5 border-l-2 border-brand-gold pl-4 text-sm leading-relaxed">
+          <ul className="list-disc space-y-2 pl-5 text-lg leading-relaxed marker:text-brand-gold sm:text-xl">
+            <li data-reveal><strong>Meet</strong> Indonesian diaspora entrepreneurs and investors.</li>
+            <li data-reveal><strong>Explore</strong> trade between Indonesia and overseas markets.</li>
+            <li data-reveal><strong>Find</strong> potential partners through business matching and sector workshops.</li>
+          </ul>
+          <p className="mt-5 text-sm leading-relaxed text-brand-charcoal/75">
             Organized by <strong>IDN-Preneur Global Network</strong> in partnership with <strong>IDN Global</strong>.
           </p>
         </div>

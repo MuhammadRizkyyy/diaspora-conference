@@ -48,3 +48,39 @@
     background: linear-gradient(90deg, rgba(22, 24, 20, .92), rgba(22, 24, 20, .65));
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-intro {
+    animation: summit-entrance 450ms ease-out;
+  }
+
+  .reveal-pending:not(:focus-within) {
+    opacity: 0;
+  }
+
+  .reveal-once {
+    animation: reveal-item 320ms ease-out var(--reveal-delay, 0ms) backwards;
+  }
+
+  @keyframes reveal-item {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes summit-entrance {
+    from {
+      opacity: .65;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}

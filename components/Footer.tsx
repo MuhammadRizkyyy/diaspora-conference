@@ -1,47 +1,44 @@
 import Image from "next/image";
 import { EVENT_DATE_WITH_WEEKDAY } from "@/lib/event";
-import { basePath } from "@/lib/utils";
+import { Globe, Mail, MapPin, MessageCircle } from "lucide-react";
+import logo from "@/assets/logo.webp";
+import partnerLogo from "@/assets/logo2.webp";
+import VenueMap from "./VenueMap";
 
 export default function Footer() {
   return (
     <footer className="relative bg-brand-cream" id="contact">
       <div className="mx-auto grid max-w-7xl items-center gap-8 px-5 py-16 sm:px-8 lg:grid-cols-2">
-        <iframe
-          className="order-2 h-72 w-full rounded-lg border-0 lg:h-96"
-          src="https://www.google.com/maps?q=The+Ritz-Carlton+Jakarta+Pacific+Place+SCBD+Jakarta+Selatan&output=embed"
-          loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
-          title="Event Venue Location"
-        ></iframe>
+        <VenueMap />
         <div className="min-w-0 text-left">
           <h2 className="text-4xl font-semibold tracking-tight text-brand-charcoal mb-4">Venue &amp; contact</h2>
           <p className="text-sm text-gray-500 leading-relaxed mb-5">
             The Ritz-Carlton Jakarta, Pacific Place — SCBD, South Jakarta. {EVENT_DATE_WITH_WEEKDAY}.
           </p>
           <ul className="text-sm text-gray-600 space-y-3">
-            <li className="flex items-center gap-2">
-              <i className="fa-solid fa-location-dot text-brand-gold-dark"></i> Pacific Place, SCBD, South Jakarta
+            <li data-reveal className="flex items-center gap-2">
+              <MapPin aria-hidden="true" size={16} className="shrink-0 text-brand-gold-dark" /> Pacific Place, SCBD, South Jakarta
             </li>
-            <li className="flex items-center gap-2">
-              <i className="fa-brands fa-whatsapp text-brand-gold-dark"></i>
+            <li data-reveal className="flex items-center gap-2">
+              <MessageCircle aria-hidden="true" size={16} className="shrink-0 text-brand-gold-dark" />
               <a className="hover:text-brand-gold-dark transition" href="https://wa.me/6281289823800" target="_blank" rel="noopener noreferrer">
                 +62812 8982 3800 (Committee WhatsApp)
               </a>
             </li>
-            <li className="flex items-center gap-2">
-              <i className="fa-brands fa-whatsapp text-brand-gold-dark" aria-hidden="true"></i>
+            <li data-reveal className="flex items-center gap-2">
+              <MessageCircle aria-hidden="true" size={16} className="shrink-0 text-brand-gold-dark" />
               <a className="hover:text-brand-gold-dark transition" href="https://wa.me/6282122884430" target="_blank" rel="noopener noreferrer">
                 +62821 2288 4430 (Sponsorship WhatsApp)
               </a>
             </li>
-            <li className="flex items-center gap-2">
-              <i className="fa-solid fa-envelope text-brand-gold-dark"></i>
+            <li data-reveal className="flex items-center gap-2">
+              <Mail aria-hidden="true" size={16} className="shrink-0 text-brand-gold-dark" />
               <a className="hover:text-brand-gold-dark transition" href="mailto:sekretariat@diasporaindonesia.org">
                 sekretariat@diasporaindonesia.org
               </a>
             </li>
-            <li className="flex items-center gap-2">
-              <i className="fa-solid fa-globe text-brand-gold-dark"></i> www.diasporaindonesia.org
+            <li data-reveal className="flex items-center gap-2">
+              <Globe aria-hidden="true" size={16} className="shrink-0 text-brand-gold-dark" /> www.diasporaindonesia.org
             </li>
           </ul>
         </div>
@@ -60,8 +57,8 @@ export default function Footer() {
 
           <div className="w-full border-t border-white/10 mt-8 pt-10">
             <a className="flex items-center justify-center gap-2.5 text-white" href="#home">
-              <Image src={`${basePath}/logo.png`} alt="IDN Diaspora Business Summit" width={36} height={36} className="shrink-0" />
-              <Image src={`${basePath}/logo2.png`} alt="" width={27} height={36} className="shrink-0" />
+              <Image src={logo} loading="lazy" alt="IDN Diaspora Business Summit" width={36} height={36} className="shrink-0" />
+              <Image src={partnerLogo} loading="lazy" alt="" width={27} height={36} className="shrink-0" />
               <span className="leading-tight text-left font-black text-base tracking-tight">
                 IDN Diaspora
                 <br />

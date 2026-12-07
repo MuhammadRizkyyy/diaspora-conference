@@ -109,6 +109,7 @@ export const GrowthPlans = () => {
           {active.plans.map((plan) => (
             <div
               key={plan.name}
+              data-reveal={active.id === "individual" ? true : undefined}
               className="flex flex-col overflow-hidden rounded-2xl border border-brand-gold/70 bg-brand-ink text-left shadow-xl"
             >
               <div className="bg-gradient-to-br from-brand-gold via-brand-gold-dark to-brand-charcoal px-5 pt-5 pb-5 text-center">
