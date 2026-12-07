@@ -3,6 +3,7 @@ import { EVENT_DATE_WITH_WEEKDAY } from "@/lib/event";
 import { Globe, Mail, MapPin, MessageCircle } from "lucide-react";
 import logo from "@/assets/logos/idn-global.webp";
 import partnerLogo from "@/assets/logos/idn-preneur-global-network.webp";
+import { SPONSORSHIP_WHATSAPP_URL } from "@/lib/utils";
 import VenueMap from "./VenueMap";
 
 export default function Footer() {
@@ -27,7 +28,7 @@ export default function Footer() {
             </li>
             <li data-reveal className="flex items-center gap-2">
               <MessageCircle aria-hidden="true" size={16} className="shrink-0 text-brand-gold-dark" />
-              <a className="hover:text-brand-gold-dark transition" href="https://wa.me/6282122884430" target="_blank" rel="noopener noreferrer">
+              <a className="hover:text-brand-gold-dark transition" href={SPONSORSHIP_WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
                 +62821 2288 4430 (Sponsorship WhatsApp)
               </a>
             </li>
