@@ -1,27 +1,29 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { Check } from "lucide-react";
-import NumberFlow from "@number-flow/react";
 
 import { cn, MEGATIX_URL } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 
 const TABS = [
   {
-    id: "full-corporate",
-    label: "Full Corporate",
+    id: "individual",
+    label: "Individual",
     plans: [
       {
-        name: "Full Corporate Package",
-        note: "10 pax · Available for 3 packages only",
-        price: 100000000,
-        perPerson: false,
-        features: [
-          "Seats for 10 (ten) pax for both the Summit and the Gala Dinner. Seating will be arranged by the committee, with a limit of 2 representatives per company at each VIP table",
-          "Company profile in the photobooth",
-          "Networking lunch, coffee break, and dinner",
-        ],
+        name: "Summit Only / Gala Dinner Only",
+        note: "Summit or Gala Dinner",
+        price: 2000000,
+        perPerson: true,
+        features: ["One seat at the Summit or one seat at the Gala Dinner", "Networking lunch or dinner"],
+      },
+      {
+        name: "Full Access",
+        note: "Summit and Gala Dinner",
+        price: 3500000,
+        perPerson: true,
+        features: ["One seat at the Summit and the Gala Dinner", "Networking lunch, coffee break, and dinner"],
       },
     ],
   },
@@ -43,52 +45,31 @@ const TABS = [
     ],
   },
   {
-    id: "individual",
-    label: "Individual",
+    id: "full-corporate",
+    label: "Full Corporate",
     plans: [
       {
-        name: "Full Access",
-        note: "Summit and Gala Dinner",
-        price: 3500000,
-        perPerson: true,
-        features: ["One seat at the Summit and the Gala Dinner", "Networking lunch, coffee break, and dinner"],
-      },
-      {
-        name: "Summit Only / Gala Dinner Only",
-        note: "Summit or Gala Dinner",
-        price: 2000000,
-        perPerson: true,
-        features: ["One seat at the Summit or one seat at the Gala Dinner", "Networking lunch or dinner"],
+        name: "Full Corporate Package",
+        note: "10 pax · Available for 3 packages only",
+        price: 100000000,
+        perPerson: false,
+        features: [
+          "Seats for 10 (ten) pax for both the Summit and the Gala Dinner. Seating will be arranged by the committee, with a limit of 2 representatives per company at each VIP table",
+          "Company profile in the photobooth",
+          "Networking lunch, coffee break, and dinner",
+        ],
       },
     ],
   },
 ];
 
 export const GrowthPlans = () => {
-  const sectionRef = useRef<HTMLElement>(null);
-  const [visible, setVisible] = useState(false);
   const [activeId, setActiveId] = useState(TABS[0].id);
   const active = TABS.find((t) => t.id === activeId)!;
 
-  useEffect(() => {
-    const el = sectionRef.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), {
-      threshold: 0.1,
-      rootMargin: "0px 0px -10% 0px",
-    });
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
   return (
-    <section ref={sectionRef} className="py-24 bg-brand-charcoal" id="packages">
-      <div
-        className={`max-w-6xl mx-auto px-6 text-center transition-all duration-700 ease-out ${
-          visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-        }`}
-      >
-        <span className="text-sm font-bold tracking-widest text-brand-gold uppercase">Choose The Best One</span>
+    <section className="py-24 bg-brand-charcoal" id="packages">
+      <div className="max-w-6xl mx-auto px-5 text-center">
         <h2 className="text-4xl md:text-5xl font-extrabold text-white mt-2 mb-10">Pricing Plan</h2>
 
         <div
@@ -121,13 +102,14 @@ export const GrowthPlans = () => {
           role="tabpanel"
           aria-labelledby={`tab-${active.id}`}
           className={cn(
-            "mx-auto grid gap-6 animate-in fade-in slide-in-from-bottom-2 duration-500",
+            "mx-auto grid gap-6",
             active.plans.length > 1 ? "max-w-3xl md:grid-cols-2" : "max-w-md",
           )}
         >
           {active.plans.map((plan) => (
             <div
               key={plan.name}
+              data-reveal={active.id === "individual" ? true : undefined}
               className="flex flex-col overflow-hidden rounded-2xl border border-brand-gold/70 bg-brand-ink text-left shadow-xl"
             >
               <div className="bg-gradient-to-br from-brand-gold via-brand-gold-dark to-brand-charcoal px-5 pt-5 pb-5 text-center">
@@ -137,7 +119,7 @@ export const GrowthPlans = () => {
                 </div>
                 <div className="mt-4 flex flex-wrap items-baseline justify-center gap-x-1 font-black text-white">
                   <span className="text-lg md:text-xl">Rp</span>
-                  <NumberFlow value={plan.price} locales="id-ID" className="text-3xl md:text-4xl" />
+                  <span className="text-3xl md:text-4xl">{plan.price.toLocaleString("id-ID")}</span>
                   {plan.perPerson && <span className="text-sm md:text-base uppercase">/person</span>}
                 </div>
               </div>

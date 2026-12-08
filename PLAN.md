@@ -1,9 +1,9 @@
-# Planning — Website 1st Indonesian Diaspora Business Summit 2026
+# Planning — Website 1st Indonesian Diaspora Business Summit 2027
 
 ## 1. Ringkasan Event
 
-- **Nama**: The 1st Indonesian Diaspora Business Summit 2026
-- **Tanggal**: Senin, 12 Oktober 2026
+- **Nama**: The 1st Indonesian Diaspora Business Summit 2027
+- **Tanggal**: Kamis, 7 Januari 2027
 - **Venue**: The Ritz-Carlton Jakarta, Pacific Place
 - **Penyelenggara**: IDN-Preneur Global Network, bekerja sama dengan IDN Global
 - **Skala target**: hingga 1000 pendaftar (proyeksi awal proposal 200+ delegasi dari 20+ negara)
