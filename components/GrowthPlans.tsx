@@ -75,7 +75,7 @@ export const GrowthPlans = () => {
         <div
           role="tablist"
           aria-label="Package type"
-          className="inline-flex flex-wrap justify-center gap-1 rounded-full border border-brand-gold/30 bg-brand-ink p-1.5 mb-10"
+          className="mx-auto mb-10 grid w-full max-w-md grid-cols-3 gap-1 rounded-xl border border-brand-gold/30 bg-brand-ink p-1.5"
         >
           {TABS.map((tab) => (
             <button
@@ -87,7 +87,7 @@ export const GrowthPlans = () => {
               aria-controls={`panel-${tab.id}`}
               onClick={() => setActiveId(tab.id)}
               className={cn(
-                "rounded-full px-4 sm:px-6 py-2.5 text-xs sm:text-sm font-semibold transition",
+                "min-h-11 min-w-0 rounded-lg px-1.5 py-2 text-center text-xs font-semibold leading-tight transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-gold sm:px-3 sm:text-sm",
                 tab.id === activeId ? "bg-brand-gold text-brand-charcoal" : "text-white/70 hover:text-white",
               )}
             >
