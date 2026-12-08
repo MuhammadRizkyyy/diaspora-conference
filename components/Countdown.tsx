@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { EVENT_START_TIME } from "@/lib/event";
 
 function getRemaining() {
@@ -16,12 +16,42 @@ function getRemaining() {
 const ZERO = { days: 0, hours: 0, minutes: 0, seconds: 0 };
 
 export default function Countdown() {
+  const strip = useRef<HTMLDivElement>(null);
   const [remaining, setRemaining] = useState(ZERO);
 
   useEffect(() => {
-    setRemaining(getRemaining());
-    const id = setInterval(() => setRemaining(getRemaining()), 1000);
-    return () => clearInterval(id);
+    const element = strip.current;
+    if (!element) return;
+    let visible = false;
+    let timer: number | undefined;
+
+    function tick() {
+      setRemaining(getRemaining());
+      if (Date.now() >= EVENT_START_TIME) {
+        window.clearInterval(timer);
+        timer = undefined;
+      }
+    }
+
+    function sync() {
+      window.clearInterval(timer);
+      if (visible && !document.hidden) {
+        tick();
+        if (Date.now() < EVENT_START_TIME) timer = window.setInterval(tick, 1000);
+      }
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    }, { rootMargin: "100px" });
+    observer.observe(element);
+    document.addEventListener("visibilitychange", sync);
+    return () => {
+      window.clearInterval(timer);
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", sync);
+    };
   }, []);
 
   const units = [
@@ -32,16 +62,18 @@ export default function Countdown() {
   ];
 
   return (
-    <div className="grid grid-cols-4 gap-2 sm:gap-4 md:gap-6 mb-8 w-full max-w-xl">
-      {units.map((unit) => (
-        <div
-          key={unit.label}
-          className="bg-white/10 backdrop-blur-md rounded-xl py-3 sm:py-4 px-1.5 sm:px-3 border border-brand-gold/40 shadow-sm"
-        >
-          <span className="block text-2xl sm:text-3xl md:text-4xl font-black text-brand-gold">{unit.value}</span>
-          <span className="text-xs sm:text-sm md:text-base font-semibold text-white/80">{unit.label}</span>
+    <div ref={strip} className="border-b border-brand-gold/30 bg-brand-ink text-white">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-5 py-5 sm:px-8">
+        <p className="text-sm font-semibold">Countdown to the summit</p>
+        <div className="grid w-full grid-cols-4 sm:w-auto sm:gap-8">
+          {units.map((unit) => (
+            <div key={unit.label} className="border-l border-white/20 pl-3">
+              <span className="block text-2xl font-medium tabular-nums text-brand-gold-light">{unit.value}</span>
+              <span className="text-xs text-white/80">{unit.label}</span>
+            </div>
+          ))}
         </div>
-      ))}
+      </div>
     </div>
   );
 }
