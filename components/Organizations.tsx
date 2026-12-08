@@ -48,12 +48,12 @@ export default function Organizations() {
   return (
     <section id="organizations" aria-labelledby="organizations-title" className="border-b-2 border-brand-khaki/50 bg-white text-brand-charcoal">
       <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:py-20">
-        <h2 id="organizations-title" className="mb-7 max-w-3xl text-balance text-4xl font-semibold tracking-tight sm:text-5xl lg:mb-10">
+        <h2 data-reveal id="organizations-title" className="mb-7 max-w-3xl text-balance text-4xl font-semibold tracking-tight sm:text-5xl lg:mb-10">
           Organizers &amp; partners
         </h2>
         <div className="grid overflow-hidden rounded-xl border border-brand-khaki/35 md:grid-cols-[minmax(245px,0.8fr)_2fr]">
           <div className="bg-brand-charcoal px-6 py-7 text-white lg:p-9">
-            <h3 className="border-b border-brand-gold/60 pb-4 text-2xl font-semibold tracking-tight text-brand-cream">Organized by</h3>
+            <h3 data-reveal className="border-b border-brand-gold/60 pb-4 text-2xl font-semibold tracking-tight text-brand-cream">Organized by</h3>
             <ul className="mt-5 grid grid-cols-2 gap-5 md:grid-cols-1">
               {organizers.map(({ name, logo }) => (
                 <li key={name} data-reveal className="flex flex-col items-start gap-2 md:flex-row md:items-center md:gap-4">
@@ -66,12 +66,12 @@ export default function Organizations() {
 
           <div className="min-w-0 bg-brand-cream">
             <div className="px-5 py-7 sm:px-8 lg:px-10 lg:py-9">
-              <h3 className="mb-5 border-b border-brand-khaki/40 pb-4 text-2xl font-semibold tracking-tight">Partnership</h3>
+              <h3 data-reveal className="mb-5 border-b border-brand-khaki/40 pb-4 text-2xl font-semibold tracking-tight">Partnership</h3>
               <LogoGrid organizations={partners} />
             </div>
             <div className="border-t border-brand-khaki/35 px-5 py-5 sm:px-8 lg:px-10">
               <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2">
-                <h3 className="text-lg font-semibold tracking-tight">Sponsorship</h3>
+                <h3 data-reveal className="text-lg font-semibold tracking-tight">Sponsorship</h3>
                 <a href={SPONSORSHIP_WHATSAPP_URL} target="_blank" rel="noopener noreferrer"
                   className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-brand-gold-dark underline decoration-brand-khaki/60 underline-offset-4 hover:decoration-current">
                   Enquire via WhatsApp <ArrowUpRight size={16} aria-hidden="true" />

@@ -12,7 +12,7 @@ export default function Footer() {
       <div className="mx-auto grid max-w-7xl items-center gap-8 px-5 py-16 sm:px-8 lg:grid-cols-2">
         <VenueMap />
         <div className="min-w-0 text-left">
-          <h2 className="text-4xl font-semibold tracking-tight text-brand-charcoal mb-4">Venue &amp; contact</h2>
+          <h2 data-reveal className="text-4xl font-semibold tracking-tight text-brand-charcoal mb-4">Venue &amp; contact</h2>
           <p className="text-sm text-gray-500 leading-relaxed mb-5">
             The Ritz-Carlton Jakarta, Pacific Place — SCBD, South Jakarta. {EVENT_DATE_WITH_WEEKDAY}.
           </p>

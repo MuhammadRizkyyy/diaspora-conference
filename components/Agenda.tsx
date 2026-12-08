@@ -72,10 +72,10 @@ export default function Agenda() {
     <section id="agenda" className="bg-brand-cream text-brand-charcoal">
       <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
         <p className="text-sm font-semibold text-brand-gold-dark">{EVENT_DATE_WITH_WEEKDAY} · WIB</p>
-        <h2 className="mb-10 mt-2 text-4xl font-semibold tracking-tight sm:text-5xl">Summit agenda</h2>
+        <h2 data-reveal className="mb-10 mt-2 text-4xl font-semibold tracking-tight sm:text-5xl">Summit agenda</h2>
         {PHASES.map((phase) => (
           <div key={phase.title} className="grid gap-5 border-t border-brand-khaki/50 py-7 lg:grid-cols-[1fr_2fr]">
-            <div><h3 className="text-2xl font-semibold">{phase.title}</h3><p className="mt-1 text-sm">{phase.time}</p></div>
+            <div><h3 data-reveal className="text-2xl font-semibold">{phase.title}</h3><p className="mt-1 text-sm">{phase.time}</p></div>
             <ol className="divide-y divide-brand-khaki/30">
               {phase.sessions.map((session) => (
                 <li data-reveal key={session.title} className="grid gap-1 py-4 first:pt-0 sm:grid-cols-[8rem_1fr]">

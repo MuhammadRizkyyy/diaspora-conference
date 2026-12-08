@@ -3,7 +3,7 @@ import { Handshake, MessagesSquare, Utensils } from "lucide-react";
 export default function Program() {
   return (
     <section id="program" className="mx-auto max-w-7xl px-5 py-16 text-brand-charcoal sm:px-8 lg:py-24">
-      <h2 className="mb-9 text-4xl font-semibold tracking-tight sm:text-5xl">Program highlights</h2>
+      <h2 data-reveal className="mb-9 text-4xl font-semibold tracking-tight sm:text-5xl">Program highlights</h2>
       <div className="grid gap-5 md:grid-cols-[1.1fr_1fr]">
         <article data-reveal className="flex flex-col justify-between gap-10 rounded-lg bg-brand-charcoal p-8 text-white md:row-span-2 md:p-10">
           <Handshake size={48} strokeWidth={1.3} className="text-brand-gold" />

@@ -70,7 +70,7 @@ export const GrowthPlans = () => {
   return (
     <section className="py-24 bg-brand-charcoal" id="packages">
       <div className="max-w-6xl mx-auto px-5 text-center">
-        <h2 className="text-4xl md:text-5xl font-extrabold text-white mt-2 mb-10">Pricing Plan</h2>
+        <h2 data-reveal className="text-4xl md:text-5xl font-extrabold text-white mt-2 mb-10">Pricing Plan</h2>
 
         <div
           role="tablist"
